@@ -1,0 +1,151 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 9999;
+  transition: padding 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s, border-bottom 0.5s, backdrop-filter 0.5s;
+  pointer-events: auto;
+}
+
+.navbar.scrolled {
+  padding: 15px 8%;
+  background-color: rgba(5, 5, 5, 0.75);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Morphing Logo */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.logo-icon-svg {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar.scrolled .logo-icon-svg {
+  transform: rotate(180deg);
+}
+
+.logo-text {
+  transition: max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s, transform 0.6s;
+  overflow: hidden;
+  white-space: nowrap;
+  display: inline-block;
+  max-width: 200px;
+}
+
+.navbar.scrolled .logo-text {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.logo-short-text {
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s, transform 0.6s;
+  font-family: var(--font-code);
+  font-weight: 700;
+  color: var(--accent-1);
+}
+
+.navbar.scrolled .logo-short-text {
+  opacity: 1;
+  max-width: 50px;
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none; /* In production, we'd add a custom slide-out mobile menu drawer, but for now we focus on the core layout */
+  }
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  padding: 8px 0;
+  display: block;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--text-primary);
+}
+
+/* Underline Animation */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Nav Action Button */
+.nav-action {
+  transition: transform 0.2s ease-out;
+}
+
+.nav-btn {
+  padding: 10px 24px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 50px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-family: var(--font-heading);
+  transition: var(--transition-smooth);
+}
+
+.nav-btn:hover {
+  background: var(--text-primary);
+  color: var(--bg);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+}

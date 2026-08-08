@@ -1,0 +1,141 @@
+.timeline-section {
+  position: relative;
+  background-color: #050505;
+  overflow: hidden;
+  transition: background-color 0.8s ease;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* Central vertical SVG drawing path */
+.timeline-svg-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .timeline-svg-line {
+    left: 30px;
+    transform: none;
+  }
+}
+
+/* Timeline Cards Container */
+.timeline-item {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+@media (max-width: 768px) {
+  .timeline-item, .timeline-item:nth-child(even) {
+    flex-direction: row;
+    padding-left: 60px;
+  }
+}
+
+/* Node marker on central line */
+.timeline-node {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #050505;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, 0);
+  transition: all 0.5s ease;
+  z-index: 3;
+}
+
+.timeline-item.active-node .timeline-node {
+  border-color: var(--accent-1);
+  background-color: var(--accent-1);
+  box-shadow: 0 0 15px var(--accent-1);
+}
+
+.timeline-item:nth-child(even).active-node .timeline-node {
+  border-color: var(--accent-3);
+  background-color: var(--accent-3);
+  box-shadow: 0 0 15px var(--accent-3);
+}
+
+@media (max-width: 768px) {
+  .timeline-node {
+    left: 30px;
+  }
+}
+
+/* Milestone Cards */
+.timeline-card-wrapper {
+  width: 42%;
+}
+
+@media (max-width: 768px) {
+  .timeline-card-wrapper {
+    width: 100%;
+  }
+}
+
+.timeline-card {
+  padding: 30px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translateY(30px);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s, border-color 0.4s;
+}
+
+.timeline-item.active-node .timeline-card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.timeline-card:hover {
+  border-color: rgba(255,255,255,0.25);
+}
+
+.timeline-year {
+  font-family: var(--font-code);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-1);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.timeline-item:nth-child(even) .timeline-year {
+  color: var(--accent-3);
+}
+
+.timeline-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.timeline-card p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}

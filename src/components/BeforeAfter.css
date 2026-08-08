@@ -1,0 +1,128 @@
+.before-after-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  user-select: none;
+  background-color: #111;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+.before-after-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.before-after-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Graded / Edited image sits on bottom (full size) */
+.graded-media {
+  z-index: 1;
+}
+
+/* Raw / Log image sits on top (clipped width) */
+.raw-media {
+  z-index: 2;
+  overflow: hidden;
+  filter: saturate(0.3) contrast(0.75) brightness(1.1); /* Simulate raw flat log footage */
+}
+
+/* The actual image inside raw-media must maintain full width */
+.raw-media img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Drag handle bar */
+.before-after-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--accent-3);
+  z-index: 3;
+  cursor: ew-resize !important;
+  box-shadow: 0 0 10px var(--accent-3);
+}
+
+/* Central drag button */
+.before-after-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #050505;
+  border: 2px solid var(--accent-3);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 106, 0, 0.3);
+  pointer-events: none; /* Let event fall through to the bar */
+}
+
+.before-after-button::before,
+.before-after-button::after {
+  content: '';
+  position: absolute;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.before-after-button::before {
+  border-right: 6px solid var(--accent-3);
+  left: 8px;
+}
+
+.before-after-button::after {
+  border-left: 6px solid var(--accent-3);
+  right: 8px;
+}
+
+/* Text Badges for RAW / GRADED */
+.before-after-badge {
+  position: absolute;
+  top: 20px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  z-index: 4;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.badge-raw {
+  left: 20px;
+  background-color: rgba(5, 5, 5, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+}
+
+.badge-graded {
+  right: 20px;
+  background-color: rgba(255, 106, 0, 0.2);
+  border: 1px solid var(--accent-3);
+  color: var(--text-primary);
+  box-shadow: 0 0 10px rgba(255, 106, 0, 0.25);
+}

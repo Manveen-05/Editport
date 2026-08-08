@@ -1,0 +1,96 @@
+.testimonials-section {
+  background-color: #030303;
+  overflow: hidden;
+}
+
+.testimonials-marquee-wrapper {
+  margin-top: 50px;
+  position: relative;
+  width: 100%;
+}
+
+/* Gradient fades on left/right edges for premium feel */
+.testimonials-marquee-wrapper::before,
+.testimonials-marquee-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.testimonials-marquee-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, #030303 0%, transparent 100%);
+}
+
+.testimonials-marquee-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, #030303 0%, transparent 100%);
+}
+
+.testimonial-card-marquee {
+  width: 380px;
+  margin-right: 30px;
+  padding: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s;
+}
+
+.testimonial-card-marquee:hover {
+  transform: translateY(-8px) scale(1.03) rotate(1.5deg);
+  border-color: var(--accent-1);
+  box-shadow: 0 15px 30px rgba(91, 95, 255, 0.15);
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  color: var(--accent-3);
+  filter: drop-shadow(0 0 4px var(--accent-3));
+}
+
+.testimonial-text {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.testimonial-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.testimonial-username {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.testimonial-userjob {
+  font-family: var(--font-code);
+  font-size: 9px;
+  color: var(--accent-1);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
